@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Aprendendo matemática com o Chip e Milo</title>
+    <!-- Configuração PWA para instalação no Android -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#F97316">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Chip e Milo">
+    <link rel="apple-touch-icon" href="img/milo_and_chip.webp">
     <!-- Estilos e fontes 100% locais/offline (sem dependências externas) -->
     
     <script>
@@ -685,6 +693,11 @@
 
         <!-- Botões de Acessibilidade Sonora (Efeitos + Voz em Português) -->
         <div class="flex items-center gap-2">
+            <button id="btn-install-pwa" onclick="installPWA()" class="mc-btn mc-btn-purple px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-1.5 text-sm sm:text-base font-bold hidden" title="Instalar aplicativo no dispositivo">
+                <span class="text-lg">📲</span>
+                <span class="hidden sm:inline">Instalar</span>
+            </button>
+
             <button id="btn-toggle-voice" onclick="toggleVoice()" class="mc-btn mc-btn-blue px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-1.5 text-sm sm:text-base font-bold" title="Ativar ou desativar leitura em voz alta">
                 <span id="voice-icon" class="text-lg">🗣️</span>
                 <span class="hidden md:inline" id="voice-label">Voz: ON</span>
@@ -1973,6 +1986,46 @@
         // Inicialização ao carregar a página
         window.addEventListener('DOMContentLoaded', () => {
             loadGameData();
+        });
+
+        /* =========================================================================
+           9. SUPORTE A PWA (SERVICE WORKER + BOTÃO DE INSTALAÇÃO NO ANDROID)
+           ========================================================================= */
+        let deferredPrompt = null;
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('PWA: Service Worker registrado com sucesso.'))
+                    .catch((err) => console.warn('PWA: Falha ao registrar Service Worker:', err));
+            });
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const installBtn = document.getElementById('btn-install-pwa');
+            if (installBtn) {
+                installBtn.classList.remove('hidden');
+            }
+        });
+
+        async function installPWA() {
+            SFX.click();
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                const installBtn = document.getElementById('btn-install-pwa');
+                if (installBtn) installBtn.classList.add('hidden');
+            }
+            deferredPrompt = null;
+        }
+
+        window.addEventListener('appinstalled', () => {
+            const installBtn = document.getElementById('btn-install-pwa');
+            if (installBtn) installBtn.classList.add('hidden');
+            deferredPrompt = null;
         });
     </script>
 </body>

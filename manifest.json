@@ -1,0 +1,25 @@
+{
+  "name": "Aprendendo matemática com o Chip e Milo",
+  "short_name": "Chip e Milo",
+  "description": "Jogo educativo de matemática para crianças a partir de 5 anos com o Chip e o Milo.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F97316",
+  "theme_color": "#F97316",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "img/milo_and_chip.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/milo_and_chip.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
