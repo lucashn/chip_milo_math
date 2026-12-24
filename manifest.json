@@ -1,6 +1,6 @@
 {
   "name": "Aprendendo matemática com o Chip e Milo",
-  "short_name": "Chip e Milo - Math",
+  "short_name": "Chip e Milo - Matemática",
   "description": "Jogo educativo de matemática para crianças a partir de 5 anos com o Chip e o Milo.",
   "start_url": "./index.html",
   "display": "standalone",
