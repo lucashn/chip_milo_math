@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aprendendo matemática com o Chip e Milo</title>
+    <!-- Estilos e fontes 100% locais/offline (sem dependências externas) -->
+    
+    <script>
+        /* Fallbacks em Pixel Art definidos no <head> para evitar ReferenceError no evento onerror das imagens */
+        const PIXEL_FALLBACKS = {
+            chip1: `data:image/svg+xml;utf8,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect width="16" height="16" fill="none"/>
+                    <rect x="3" y="1" width="10" height="4" fill="#5C3A21"/>
+                    <rect x="3" y="5" width="2" height="2" fill="#5C3A21"/>
+                    <rect x="11" y="5" width="2" height="2" fill="#5C3A21"/>
+                    <rect x="4" y="4" width="8" height="6" fill="#F4C29F"/>
+                    <rect x="5" y="6" width="2" height="2" fill="#FFFFFF"/>
+                    <rect x="6" y="6" width="1" height="2" fill="#2E7D32"/>
+                    <rect x="9" y="6" width="2" height="2" fill="#FFFFFF"/>
+                    <rect x="9" y="6" width="1" height="2" fill="#2E7D32"/>
+                    <rect x="7" y="9" width="2" height="1" fill="#A65E46"/>
+                    <rect x="4" y="10" width="8" height="5" fill="#F97316"/>
+                    <rect x="2" y="10" width="2" height="4" fill="#F4C29F"/>
+                    <rect x="12" y="10" width="2" height="4" fill="#F4C29F"/>
+                </svg>
+            `)}`,
+            chip2: `data:image/svg+xml;utf8,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect width="16" height="16" fill="none"/>
+                    <rect x="3" y="0" width="10" height="4" fill="#5C3A21"/>
+                    <rect x="4" y="3" width="8" height="6" fill="#F4C29F"/>
+                    <rect x="5" y="5" width="2" height="1" fill="#1E1E1E"/>
+                    <rect x="9" y="5" width="2" height="1" fill="#1E1E1E"/>
+                    <rect x="6" y="7" width="4" height="2" fill="#FFFFFF"/>
+                    <rect x="2" y="6" width="2" height="4" fill="#F4C29F"/>
+                    <rect x="12" y="6" width="2" height="4" fill="#F4C29F"/>
+                    <rect x="4" y="9" width="8" height="6" fill="#F97316"/>
+                </svg>
+            `)}`,
+            milo1: `data:image/svg+xml;utf8,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect width="16" height="16" fill="none"/>
+                    <rect x="6" y="1" width="3" height="2" fill="#0284C7"/>
+                    <rect x="4" y="3" width="8" height="6" fill="#38BDF8"/>
+                    <rect x="5" y="4" width="2" height="2" fill="#1E1E1E"/>
+                    <rect x="5" y="4" width="1" height="1" fill="#FFFFFF"/>
+                    <rect x="9" y="4" width="2" height="2" fill="#1E1E1E"/>
+                    <rect x="9" y="4" width="1" height="1" fill="#FFFFFF"/>
+                    <rect x="7" y="6" width="2" height="2" fill="#FACC15"/>
+                    <rect x="3" y="8" width="10" height="5" fill="#0EA5E9"/>
+                    <rect x="5" y="8" width="6" height="5" fill="#E0F2FE"/>
+                    <rect x="1" y="8" width="2" height="4" fill="#0284C7"/>
+                    <rect x="13" y="8" width="2" height="4" fill="#0284C7"/>
+                    <rect x="5" y="13" width="2" height="2" fill="#F59E0B"/>
+                    <rect x="9" y="13" width="2" height="2" fill="#F59E0B"/>
+                </svg>
+            `)}`,
+            milo2: `data:image/svg+xml;utf8,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect width="16" height="16" fill="none"/>
+                    <rect x="6" y="0" width="3" height="2" fill="#0284C7"/>
+                    <rect x="4" y="2" width="8" height="6" fill="#38BDF8"/>
+                    <rect x="5" y="4" width="2" height="1" fill="#1E1E1E"/>
+                    <rect x="9" y="4" width="2" height="1" fill="#1E1E1E"/>
+                    <rect x="7" y="5" width="2" height="2" fill="#FACC15"/>
+                    <rect x="3" y="7" width="10" height="5" fill="#0EA5E9"/>
+                    <rect x="5" y="7" width="6" height="5" fill="#E0F2FE"/>
+                    <rect x="1" y="5" width="2" height="4" fill="#0284C7"/>
+                    <rect x="13" y="5" width="2" height="4" fill="#0284C7"/>
+                    <rect x="5" y="12" width="2" height="2" fill="#F59E0B"/>
+                    <rect x="9" y="12" width="2" height="2" fill="#F59E0B"/>
+                </svg>
+            `)}`,
+            duo: `data:image/svg+xml;utf8,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 24" shape-rendering="crispEdges">
+                    <rect x="3" y="3" width="10" height="4" fill="#5C3A21"/>
+                    <rect x="4" y="6" width="8" height="6" fill="#F4C29F"/>
+                    <rect x="5" y="8" width="2" height="2" fill="#2E7D32"/>
+                    <rect x="9" y="8" width="2" height="2" fill="#2E7D32"/>
+                    <rect x="4" y="12" width="8" height="7" fill="#F97316"/>
+                    <rect x="21" y="4" width="3" height="2" fill="#0284C7"/>
+                    <rect x="19" y="6" width="8" height="6" fill="#38BDF8"/>
+                    <rect x="20" y="8" width="1" height="2" fill="#1E1E1E"/>
+                    <rect x="25" y="8" width="1" height="2" fill="#1E1E1E"/>
+                    <rect x="22" y="9" width="2" height="2" fill="#FACC15"/>
+                    <rect x="18" y="12" width="10" height="5" fill="#0EA5E9"/>
+                    <rect x="20" y="12" width="6" height="5" fill="#E0F2FE"/>
+                    <rect x="16" y="12" width="2" height="4" fill="#0284C7"/>
+                    <rect x="28" y="12" width="2" height="4" fill="#0284C7"/>
+                    <rect x="20" y="17" width="2" height="2" fill="#F59E0B"/>
+                    <rect x="24" y="17" width="2" height="2" fill="#F59E0B"/>
+                    <rect x="13" y="14" width="6" height="2" fill="#5D9C31"/>
+                    <rect x="13" y="16" width="6" height="4" fill="#866043"/>
+                </svg>
+            `)}`,
+            diamond: `data:image/svg+xml;utf8,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect x="6" y="2" width="4" height="1" fill="#164E63"/>
+                    <rect x="4" y="3" width="8" height="2" fill="#22D3EE"/>
+                    <rect x="3" y="5" width="10" height="6" fill="#06B6D4"/>
+                    <rect x="5" y="4" width="3" height="3" fill="#CFFAFE"/>
+                    <rect x="4" y="11" width="8" height="2" fill="#0891B2"/>
+                    <rect x="6" y="13" width="4" height="1" fill="#164E63"/>
+                </svg>
+            `)}`,
+            emerald: `data:image/svg+xml;utf8,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect x="5" y="2" width="6" height="12" fill="#10B981"/>
+                    <rect x="4" y="4" width="8" height="8" fill="#059669"/>
+                    <rect x="6" y="4" width="3" height="5" fill="#A7F3D0"/>
+                </svg>
+            `)}`,
+            gold: `data:image/svg+xml;utf8,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect x="4" y="5" width="8" height="2" fill="#FEF08A"/>
+                    <rect x="2" y="7" width="12" height="4" fill="#FACC15"/>
+                    <rect x="3" y="11" width="10" height="2" fill="#CA8A04"/>
+                </svg>
+            `)}`,
+            iron: `data:image/svg+xml;utf8,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect x="4" y="5" width="8" height="2" fill="#F8FAFC"/>
+                    <rect x="2" y="7" width="12" height="4" fill="#CBD5E1"/>
+                    <rect x="3" y="11" width="10" height="2" fill="#64748B"/>
+                </svg>
+            `)}`
+        };
+
+        window.handleImageFallback = function(imgElement, key) {
+            imgElement.onerror = null;
+            if (PIXEL_FALLBACKS[key]) {
+                imgElement.src = PIXEL_FALLBACKS[key];
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --mc-grass-top: #5D9C31;
+            --mc-grass-dark: #437620;
+            --mc-dirt: #866043;
+            --mc-dirt-dark: #5E422C;
+            --mc-stone: #8B8B8B;
+            --mc-stone-dark: #595959;
+            --mc-wood: #B88E56;
+            --mc-wood-dark: #7A5B32;
+            --mc-gold: #FCEE4B;
+            --mc-diamond: #4AEDD9;
+            --mc-emerald: #17DD62;
+            --mc-xp: #80FF20;
+            --mc-ui-bg: #C6C6C6;
+            --mc-ui-border-light: #FFFFFF;
+            --mc-ui-border-dark: #555555;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100dvh;
+            background-color: #FB923C;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 247, 237, 0.75) 0%, rgba(255, 247, 237, 0) 28%),
+                radial-gradient(circle at 82% 12%, rgba(254, 215, 170, 0.7) 0%, rgba(254, 215, 170, 0) 24%),
+                linear-gradient(180deg, #F97316 0%, #FDBA74 65%, #5D9C31 65%, #4A8224 68%, #866043 68%, #6D4C33 100%);
+            background-attachment: fixed;
+            color: #1F2937;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Textura sutil de blocos no chão */
+        .mc-ground-pattern {
+            background-image: 
+                linear-gradient(45deg, rgba(0,0,0,0.06) 25%, transparent 25%), 
+                linear-gradient(-45deg, rgba(0,0,0,0.06) 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.06) 75%), 
+                linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.06) 75%);
+            background-size: 32px 32px;
+        }
+
+        .font-pixel {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.4;
+        }
+
+        .font-vt {
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Estilos utilitários locais para funcionamento 100% offline */
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .flex-col { flex-direction: column; }
+        .flex-row { flex-direction: row; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-1 { flex: 1 1 0%; }
+        .flex-shrink-0 { flex-shrink: 0; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .w-6 { width: 1.5rem; } .h-6 { height: 1.5rem; }
+        .w-12 { width: 3rem; } .h-12 { height: 3rem; }
+        .w-16 { width: 4rem; } .h-16 { height: 4rem; }
+        .w-20 { width: 5rem; } .h-20 { height: 5rem; }
+        .w-24 { width: 6rem; } .h-24 { height: 6rem; }
+        .w-32 { width: 8rem; } .h-32 { height: 8rem; }
+        .w-40 { width: 10rem; } .h-40 { height: 10rem; }
+        .max-w-xs { max-width: 20rem; }
+        .max-w-md { max-width: 28rem; }
+        .max-w-lg { max-width: 32rem; }
+        .max-w-2xl { max-width: 42rem; }
+        .max-w-5xl { max-width: 64rem; }
+        .min-h-\[34px\] { min-height: 34px; }
+        .min-h-\[88px\] { min-height: 88px; }
+        .min-h-\[130px\] { min-height: 130px; }
+        .max-w-\[130px\] { max-width: 130px; }
+        .max-w-\[140px\] { max-width: 140px; }
+        .min-w-\[90px\] { min-width: 90px; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+        .my-1 { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-1\.5 { margin-top: 0.375rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .p-1 { padding: 0.25rem; }
+        .p-2\.5 { padding: 0.625rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .pt-3 { padding-top: 0.75rem; }
+        .pb-1 { padding-bottom: 0.25rem; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .fixed { position: fixed; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .top-0 { top: 0; } .left-0 { left: 0; } .right-0 { right: 0; }
+        .-bottom-2 { bottom: -0.5rem; }
+        .left-1\/2 { left: 50%; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .z-20 { z-index: 20; } .z-50 { z-index: 50; }
+        .overflow-hidden { overflow: hidden; }
+        .object-contain { object-fit: contain; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-wide { letter-spacing: 0.025em; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-tighter { letter-spacing: -0.05em; }
+        .leading-none { line-height: 1; }
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .text-\[11px\] { font-size: 11px; }
+        .text-xs { font-size: 0.75rem; }
+        .text-sm { font-size: 0.875rem; }
+        .text-base { font-size: 1rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-3xl { font-size: 1.875rem; }
+        .text-4xl { font-size: 2.25rem; }
+        .text-5xl { font-size: 3rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+        .border { border-width: 1px; border-style: solid; }
+        .border-2 { border-width: 2px; border-style: solid; }
+        .border-3 { border-width: 3px; border-style: solid; }
+        .border-4 { border-width: 4px; border-style: solid; }
+        .border-b-2 { border-bottom-width: 2px; border-bottom-style: solid; }
+        .shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+        .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+        .shadow-md { box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        .shadow-lg { box-shadow: 0 10px 15px rgba(0,0,0,0.25); }
+        .opacity-75 { opacity: 0.75; }
+        .cursor-pointer { cursor: pointer; }
+        .text-white { color: #FFFFFF; }
+        .text-gray-200 { color: #E5E7EB; }
+        .text-gray-300 { color: #D1D5DB; }
+        .text-gray-700 { color: #374151; }
+        .text-gray-800 { color: #1F2937; }
+        .text-gray-900 { color: #111827; }
+        .text-yellow-100 { color: #FEF9C3; }
+        .text-yellow-200 { color: #FEF08A; }
+        .text-yellow-300 { color: #FDE047; }
+        .text-amber-50 { color: #FFFBEB; }
+        .text-amber-200 { color: #FDE68A; }
+        .text-amber-300 { color: #FCD34D; }
+        .text-amber-700 { color: #B45309; }
+        .text-amber-800 { color: #92400E; }
+        .text-orange-200 { color: #FED7AA; }
+        .text-orange-300 { color: #FDBA74; }
+        .text-orange-600 { color: #EA580C; }
+        .text-sky-100 { color: #E0F2FE; }
+        .text-sky-200 { color: #BAE6FD; }
+        .text-sky-300 { color: #7DD3FC; }
+        .text-sky-600 { color: #0284C7; }
+        .text-cyan-200 { color: #A5F3FC; }
+        .text-cyan-300 { color: #67E8F9; }
+        .text-cyan-800 { color: #155E75; }
+        .text-green-100 { color: #DCFCE7; }
+        .text-green-400 { color: #4ADE80; }
+        .text-emerald-400 { color: #34D399; }
+        .text-emerald-700 { color: #047857; }
+        .text-emerald-800 { color: #065F46; }
+        .text-purple-100 { color: #F3E8FF; }
+        .text-purple-200 { color: #E9D5FF; }
+        .text-pink-200 { color: #FBCFE8; }
+        .text-rose-400 { color: #FB7185; }
+        .text-red-900 { color: #7F1D1D; }
+        .bg-black\/25 { background-color: rgba(0,0,0,0.25); }
+        .bg-black\/40 { background-color: rgba(0,0,0,0.40); }
+        .bg-black\/75 { background-color: rgba(0,0,0,0.75); }
+        .bg-red-100 { background-color: #FEE2E2; }
+        .bg-red-600 { background-color: #DC2626; }
+        .bg-orange-200 { background-color: #FED7AA; }
+        .bg-orange-500 { background-color: #F97316; }
+        .bg-orange-950\/40 { background-color: rgba(67,20,7,0.4); }
+        .bg-sky-200 { background-color: #BAE6FD; }
+        .bg-sky-500 { background-color: #0EA5E9; }
+        .bg-sky-950\/40 { background-color: rgba(8,47,73,0.4); }
+        .border-white\/15 { border-color: rgba(255,255,255,0.15); }
+        .border-white\/40 { border-color: rgba(255,255,255,0.4); }
+        .border-red-500 { border-color: #EF4444; }
+        .border-amber-400 { border-color: #FBBF24; }
+        .border-amber-400\/60 { border-color: rgba(251,191,36,0.6); }
+        .border-orange-500\/60 { border-color: rgba(249,115,22,0.6); }
+        .border-orange-600 { border-color: #EA580C; }
+        .border-orange-900 { border-color: #7C2D12; }
+        .border-sky-400\/60 { border-color: rgba(56,189,248,0.6); }
+        .border-sky-500 { border-color: #0EA5E9; }
+        .border-sky-900 { border-color: #0C4A6E; }
+        .border-purple-400\/50 { border-color: rgba(192,132,252,0.5); }
+        .border-\[\#1E1E1E\] { border-color: #1E1E1E; }
+        .border-\[\#3E6E1E\] { border-color: #3E6E1E; }
+        .bg-\[\#5D9C31\] { background-color: #5D9C31; }
+        .bg-\[\#FCEE4B\] { background-color: #FCEE4B; }
+        .text-\[\#1E1E1E\] { color: #1E1E1E; }
+        .text-\[\#2A6F08\] { color: #2A6F08; }
+        .text-\[\#FCEE4B\] { color: #FCEE4B; }
+        .h-3 { height: 0.75rem; }
+        .bg-gradient-to-b.from-sky-300.to-emerald-200 { background: linear-gradient(180deg, #7DD3FC 0%, #A7F3D0 100%); }
+        .bg-gradient-to-b.from-amber-500\/20.to-yellow-300\/10 { background: linear-gradient(180deg, rgba(245,158,11,0.2) 0%, rgba(253,224,71,0.1) 100%); }
+        @media (min-width: 640px) {
+            .sm\:inline { display: inline; }
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .sm\:p-3 { padding: 0.75rem; }
+            .sm\:p-4 { padding: 1rem; }
+            .sm\:p-5 { padding: 1.25rem; }
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:p-8 { padding: 2rem; }
+            .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .sm\:py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+            .sm\:py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+            .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+            .sm\:gap-3 { gap: 0.75rem; }
+            .sm\:gap-4 { gap: 1rem; }
+            .sm\:gap-5 { gap: 1.25rem; }
+            .sm\:gap-6 { gap: 1.5rem; }
+            .sm\:w-14 { width: 3.5rem; } .sm\:h-14 { height: 3.5rem; }
+            .sm\:w-20 { width: 5rem; } .sm\:h-20 { height: 5rem; }
+            .sm\:w-24 { width: 6rem; } .sm\:h-24 { height: 6rem; }
+            .sm\:w-28 { width: 7rem; } .sm\:h-28 { height: 7rem; }
+            .sm\:w-32 { width: 8rem; } .sm\:h-32 { height: 8rem; }
+            .sm\:w-40 { width: 10rem; } .sm\:h-40 { height: 10rem; }
+            .sm\:w-48 { width: 12rem; } .sm\:h-48 { height: 12rem; }
+            .sm\:min-h-\[110px\] { min-height: 110px; }
+            .sm\:min-h-\[160px\] { min-height: 160px; }
+            .sm\:text-xs { font-size: 0.75rem; }
+            .sm\:text-sm { font-size: 0.875rem; }
+            .sm\:text-base { font-size: 1rem; }
+            .sm\:text-lg { font-size: 1.125rem; }
+            .sm\:text-xl { font-size: 1.25rem; }
+            .sm\:text-2xl { font-size: 1.5rem; }
+            .sm\:text-3xl { font-size: 1.875rem; }
+            .sm\:text-4xl { font-size: 2.25rem; }
+            .sm\:text-5xl { font-size: 3rem; }
+        }
+        @media (min-width: 768px) {
+            .md\:inline { display: inline; }
+            .md\:flex-row { flex-direction: row; }
+            .md\:text-left { text-align: left; }
+            .md\:w-52 { width: 13rem; } .md\:h-52 { height: 13rem; }
+            .md\:text-3xl { font-size: 1.875rem; }
+            .md\:text-5xl { font-size: 3rem; }
+        }
+
+        /* Painel estilo inventário / GUI do Minecraft */
+        .mc-panel {
+            background-color: #C6C6C6;
+            border: 4px solid #1E1E1E;
+            box-shadow: 
+                inset 4px 4px 0px #FFFFFF,
+                inset -4px -4px 0px #555555,
+                0 10px 25px rgba(0, 0, 0, 0.35);
+            border-radius: 12px;
+        }
+
+        .mc-panel-dark {
+            background-color: #373737;
+            border: 4px solid #1E1E1E;
+            box-shadow: 
+                inset 3px 3px 0px #1B1B1B,
+                inset -3px -3px 0px #686868;
+            border-radius: 10px;
+        }
+
+        /* Slot de inventário estilo Minecraft */
+        .mc-slot {
+            background-color: #8B8B8B;
+            border: 3px solid #373737;
+            box-shadow: 
+                inset 3px 3px 0px #373737,
+                inset -3px -3px 0px #FFFFFF;
+            border-radius: 8px;
+            transition: transform 0.15s ease;
+        }
+
+        /* Botões estilo bloco 3D Minecraft */
+        .mc-btn {
+            position: relative;
+            background-color: #7D7D7D;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 0px #2A2A2A;
+            border: 3px solid #1E1E1E;
+            box-shadow: 
+                inset 4px 4px 0px rgba(255, 255, 255, 0.45),
+                inset -4px -5px 0px rgba(0, 0, 0, 0.45),
+                0 5px 0px #1E1E1E;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+            touch-action: manipulation;
+        }
+
+        .mc-btn:hover {
+            filter: brightness(1.07);
+        }
+
+        .mc-btn:active {
+            transform: translateY(4px);
+            box-shadow: 
+                inset 3px 3px 0px rgba(255, 255, 255, 0.35),
+                inset -3px -3px 0px rgba(0, 0, 0, 0.45),
+                0 1px 0px #1E1E1E;
+        }
+
+        .mc-btn-green {
+            background: linear-gradient(180deg, #68B838 0%, #529828 100%);
+        }
+
+        .mc-btn-blue {
+            background: linear-gradient(180deg, #3B9AE1 0%, #2472B3 100%);
+        }
+
+        .mc-btn-gold {
+            background: linear-gradient(180deg, #F5B82E 0%, #D48C14 100%);
+        }
+
+        .mc-btn-purple {
+            background: linear-gradient(180deg, #9B5DE5 0%, #7236BA 100%);
+        }
+
+        .mc-btn-wood {
+            background: linear-gradient(180deg, #B88E56 0%, #8E693A 100%);
+        }
+
+        .mc-btn-answer {
+            background: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%);
+            color: #1E293B;
+            text-shadow: none;
+            box-shadow: 
+                inset 4px 4px 0px #FFFFFF,
+                inset -4px -5px 0px #94A3B8,
+                0 6px 0px #1E1E1E;
+        }
+
+        .mc-btn-answer:hover {
+            background: linear-gradient(180deg, #FEF9C3 0%, #FDE047 100%);
+        }
+
+        .mc-btn-correct {
+            background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%) !important;
+            color: #FFFFFF !important;
+            text-shadow: 2px 2px 0px #14532D !important;
+            animation: bouncePop 0.5s ease;
+        }
+
+        .mc-btn-wrong {
+            background: linear-gradient(180deg, #F87171 0%, #DC2626 100%) !important;
+            color: #FFFFFF !important;
+            text-shadow: 2px 2px 0px #7F1D1D !important;
+            animation: shakeHorizontal 0.4s ease;
+        }
+
+        /* Barra de XP Minecraft */
+        .mc-xp-bar-container {
+            background-color: #1B2613;
+            border: 3px solid #0E140A;
+            border-radius: 999px;
+            height: 22px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 3px 5px rgba(0,0,0,0.6);
+        }
+
+        .mc-xp-fill {
+            background: linear-gradient(180deg, #A3FF52 0%, #62D413 60%, #449E08 100%);
+            height: 100%;
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 10px #80FF20;
+        }
+
+        /* Animações */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        @keyframes bouncePop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.12); }
+            70% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shakeHorizontal {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-5px); }
+        }
+
+        @keyframes chestOpen {
+            0% { transform: scale(0.8) rotate(-4deg); }
+            50% { transform: scale(1.15) rotate(4deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes shineGlow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 230, 80, 0.7)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 22px rgba(255, 255, 160, 1)); transform: scale(1.06); }
+        }
+
+        .animate-float {
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+
+        .animate-celebrate {
+            animation: bouncePop 0.6s ease infinite;
+        }
+
+        .animate-chest {
+            animation: chestOpen 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .animate-shine {
+            animation: shineGlow 2s ease-in-out infinite;
+        }
+
+        /* Balão de fala estilo pixel */
+        .speech-bubble {
+            position: relative;
+            background: #FFFFFF;
+            border: 3px solid #1E1E1E;
+            border-radius: 14px;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+
+        /* Blocos visuais de contagem para crianças */
+        .count-block {
+            width: 34px;
+            height: 34px;
+            border: 2px solid #1E1E1E;
+            border-radius: 6px;
+            box-shadow: inset 2px 2px 0 rgba(255,255,255,0.5), inset -2px -2px 0 rgba(0,0,0,0.35);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s ease;
+        }
+
+        .count-block:active {
+            transform: scale(1.2);
+        }
+
+        /* Estilo visual para bloco já clicado/contado */
+        .count-block.counted {
+            filter: brightness(0.65) saturate(0.8);
+            border-color: #FCEE4B;
+            box-shadow: 0 0 0 2px #1E1E1E, 0 0 10px rgba(252, 238, 75, 0.85);
+            transform: scale(0.92);
+        }
+
+        .count-block.counted::after {
+            content: '✓';
+            color: #FFFFFF;
+            font-weight: 900;
+            font-size: 16px;
+            text-shadow: 1px 1px 0 #1E1E1E, -1px -1px 0 #1E1E1E;
+            line-height: 1;
+        }
+
+        .mini-block {
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid #1E1E1E;
+            border-radius: 3px;
+            box-shadow: inset 1px 1px 0 rgba(255,255,255,0.5);
+        }
+
+        /* Estilo de texto com contorno */
+        .text-mc-shadow {
+            text-shadow: 3px 3px 0px #1E1E1E, -1px -1px 0px #1E1E1E, 1px -1px 0px #1E1E1E, -1px 1px 0px #1E1E1E;
+        }
+
+        /* Ajuste fino para tablets e smartphones */
+        @media (max-width: 640px) {
+            .count-block {
+                width: 28px;
+                height: 28px;
+            }
+        }
+    </style>
+</head>
+<body class="mc-ground-pattern">
+
+    <!-- Barra Superior Fixa com Controles de Áudio, Baú e Home -->
+    <header class="w-full max-w-5xl mx-auto px-3 pt-3 pb-1 flex items-center justify-between gap-2 z-20">
+        <button id="btn-home" onclick="goHome()" class="mc-btn mc-btn-wood px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 text-sm sm:text-base font-bold hidden" aria-label="Voltar ao início">
+            <span class="text-lg">🏠</span>
+            <span class="hidden sm:inline">Início</span>
+        </button>
+
+        <div id="header-spacer" class="flex-1"></div>
+
+        <!-- Botões de Acessibilidade Sonora (Efeitos + Voz em Português) -->
+        <div class="flex items-center gap-2">
+            <button id="btn-toggle-voice" onclick="toggleVoice()" class="mc-btn mc-btn-blue px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-1.5 text-sm sm:text-base font-bold" title="Ativar ou desativar leitura em voz alta">
+                <span id="voice-icon" class="text-lg">🗣️</span>
+                <span class="hidden md:inline" id="voice-label">Voz: ON</span>
+            </button>
+
+            <button id="btn-toggle-sfx" onclick="toggleSfx()" class="mc-btn mc-btn-green px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-1.5 text-sm sm:text-base font-bold" title="Ativar ou desativar sons">
+                <span id="sfx-icon" class="text-lg">🔊</span>
+                <span class="hidden md:inline" id="sfx-label">Sons: ON</span>
+            </button>
+
+            <button onclick="openChestModal()" class="mc-btn mc-btn-gold px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-1.5 text-sm sm:text-base font-bold" title="Ver meu Baú de Tesouros">
+                <span class="text-lg">🧰</span>
+                <span>Baú (<span id="header-total-items">0</span>)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Container Principal -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-2 sm:py-4 flex flex-col justify-center">
+
+        <!-- ==================== TELA 1: INÍCIO ==================== -->
+        <section id="screen-home" class="w-full flex flex-col items-center gap-4 sm:gap-6">
+            
+            <!-- Cartaz / Cabeçalho Principal -->
+            <div class="mc-panel w-full p-4 sm:p-6 text-center relative overflow-hidden">
+                <!-- Faixa decorativa estilo bloco de grama no topo do painel -->
+                <div class="absolute top-0 left-0 right-0 h-3 bg-[#5D9C31] border-b-2 border-[#3E6E1E]"></div>
+
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 mt-2">
+                    <!-- Imagem Principal dos Personagens Chip e Milo -->
+                    <div class="relative flex-shrink-0">
+                        <div class="w-40 h-40 sm:w-48 sm:h-48 md:w-52 md:h-52 rounded-2xl border-4 border-[#1E1E1E] bg-gradient-to-b from-sky-300 to-emerald-200 shadow-lg overflow-hidden flex items-center justify-center animate-float">
+                            <img 
+                                id="img-hero-duo"
+                                src="img/milo_and_chip.webp" 
+                                alt="Chip e Milo" 
+                                class="w-full h-full object-contain p-1"
+                                onerror="handleImageFallback(this, 'duo')"
+                            >
+                        </div>
+                        <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-[#FCEE4B] text-[#1E1E1E] font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full border-2 border-[#1E1E1E] whitespace-nowrap shadow">
+                            ⭐ Aventura Matemática ⭐
+                        </span>
+                    </div>
+
+                    <!-- Título e Boas-Vindas -->
+                    <div class="flex-1 text-center md:text-left">
+                        <h1 class="font-pixel text-lg sm:text-2xl md:text-3xl text-[#FCEE4B] text-mc-shadow tracking-wide mb-3">
+                            Aprendendo matemática com o Chip e Milo
+                        </h1>
+                        <p class="text-base sm:text-xl text-gray-800 font-semibold mb-4 leading-snug">
+                            Olá, aventureiro! Escolha uma missão abaixo para ajudar o <span class="text-orange-600 font-bold">Chip</span> e o <span class="text-sky-600 font-bold">Milo</span> a coletar blocos e ganhar tesouros!
+                        </p>
+
+                        <!-- Resumo Rápido do Inventário de Tesouros -->
+                        <div class="mc-panel-dark p-2.5 sm:p-3 inline-flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-white">
+                            <span class="text-xs sm:text-sm font-bold text-amber-300 uppercase tracking-wider">Seu Baú:</span>
+                            
+                            <div class="flex items-center gap-1.5 bg-black/40 px-2.5 py-1 rounded-lg border border-white/15" title="Diamantes">
+                                <img src="img/diamond.webp" alt="Diamante" class="w-6 h-6 object-contain" onerror="handleImageFallback(this, 'diamond')">
+                                <span id="inv-home-diamond" class="font-bold text-cyan-300 text-base sm:text-lg">0</span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 bg-black/40 px-2.5 py-1 rounded-lg border border-white/15" title="Esmeraldas">
+                                <img src="img/emerald.webp" alt="Esmeralda" class="w-6 h-6 object-contain" onerror="handleImageFallback(this, 'emerald')">
+                                <span id="inv-home-emerald" class="font-bold text-emerald-400 text-base sm:text-lg">0</span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 bg-black/40 px-2.5 py-1 rounded-lg border border-white/15" title="Lingotes de Ouro">
+                                <img src="img/gold.webp" alt="Ouro" class="w-6 h-6 object-contain" onerror="handleImageFallback(this, 'gold')">
+                                <span id="inv-home-gold" class="font-bold text-yellow-300 text-base sm:text-lg">0</span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 bg-black/40 px-2.5 py-1 rounded-lg border border-white/15" title="Lingotes de Ferro">
+                                <img src="img/iron.png" alt="Ferro" class="w-6 h-6 object-contain" onerror="handleImageFallback(this, 'iron')">
+                                <span id="inv-home-iron" class="font-bold text-gray-200 text-base sm:text-lg">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid dos 4 Níveis (Otimizado para Toque em Tablet) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+                
+                <!-- Nível 1 -->
+                <button onclick="startLevel(1)" class="mc-btn mc-btn-green p-4 sm:p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-black/25 border-2 border-white/40 flex flex-col items-center justify-center flex-shrink-0 px-1">
+                        <span class="font-pixel text-base sm:text-lg text-yellow-300 whitespace-nowrap leading-none">0-9</span>
+                        <span class="text-[11px] sm:text-xs uppercase font-bold mt-1.5 whitespace-nowrap">Nível 1</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg sm:text-xl font-bold text-white">Números de 0 a 9</h2>
+                            <span id="stars-lvl-1" class="text-yellow-300 text-sm sm:text-base"></span>
+                        </div>
+                        <p class="text-sm sm:text-base text-green-100 font-medium mt-1 leading-tight" style="text-shadow: 1px 1px 0 #1E3A0F;">
+                            Conte os blocos e descubra os números de 0 até 9!
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Nível 2 -->
+                <button onclick="startLevel(2)" class="mc-btn mc-btn-blue p-4 sm:p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-black/25 border-2 border-white/40 flex flex-col items-center justify-center flex-shrink-0 px-1">
+                        <span class="font-pixel text-xs sm:text-sm text-cyan-200 whitespace-nowrap leading-none tracking-tighter">0-20</span>
+                        <span class="text-[11px] sm:text-xs uppercase font-bold mt-1.5 whitespace-nowrap">Nível 2</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg sm:text-xl font-bold text-white">Números de 0 a 20</h2>
+                            <span id="stars-lvl-2" class="text-yellow-300 text-sm sm:text-base"></span>
+                        </div>
+                        <p class="text-sm sm:text-base text-sky-100 font-medium mt-1 leading-tight" style="text-shadow: 1px 1px 0 #0F2942;">
+                            Identifique números maiores e grupinhos de blocos até 20!
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Nível 3 -->
+                <button onclick="startLevel(3)" class="mc-btn mc-btn-gold p-4 sm:p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-black/25 border-2 border-white/40 flex flex-col items-center justify-center flex-shrink-0 px-1">
+                        <span class="font-pixel text-lg sm:text-xl text-white whitespace-nowrap leading-none">+</span>
+                        <span class="text-[11px] sm:text-xs uppercase font-bold mt-1.5 whitespace-nowrap">Nível 3</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg sm:text-xl font-bold text-white">Somas de 0 a 9</h2>
+                            <span id="stars-lvl-3" class="text-yellow-100 text-sm sm:text-base"></span>
+                        </div>
+                        <p class="text-sm sm:text-base text-amber-50 font-medium mt-1 leading-tight" style="text-shadow: 1px 1px 0 #5C3A06;">
+                            Junte os blocos do Chip e do Milo para somar!
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Nível 4 -->
+                <button onclick="startLevel(4)" class="mc-btn mc-btn-purple p-4 sm:p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-black/25 border-2 border-white/40 flex flex-col items-center justify-center flex-shrink-0 px-1">
+                        <span class="font-pixel text-xs sm:text-sm text-pink-200 whitespace-nowrap leading-none tracking-tighter">+/-</span>
+                        <span class="text-[11px] sm:text-xs uppercase font-bold mt-1.5 whitespace-nowrap">Nível 4</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg sm:text-xl font-bold text-white">Soma e Subtração (0 a 30)</h2>
+                            <span id="stars-lvl-4" class="text-yellow-300 text-sm sm:text-base"></span>
+                        </div>
+                        <p class="text-sm sm:text-base text-purple-100 font-medium mt-1 leading-tight" style="text-shadow: 1px 1px 0 #321259;">
+                            Desafio mestre! Somar e tirar blocos com resultado até 30.
+                        </p>
+                    </div>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- ==================== TELA 2: JOGO ==================== -->
+        <section id="screen-game" class="w-full hidden flex-col gap-3 sm:gap-4">
+            
+            <!-- Barra de Progresso da Sessão (Estilo XP Minecraft) -->
+            <div class="mc-panel p-3 sm:p-4">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span id="game-level-badge" class="bg-[#5D9C31] text-white font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-[#1E1E1E]">
+                        Nível 1
+                    </span>
+                    <span class="font-pixel text-xs sm:text-sm text-[#2A6F08]">
+                        Desafio <span id="question-current">1</span> de <span id="question-total">6</span>
+                    </span>
+                    <button onclick="repeatQuestionSpeech()" class="mc-btn mc-btn-blue px-3 py-1 text-xs sm:text-sm font-bold flex items-center gap-1" title="Ouvir pergunta novamente">
+                        <span>🔊</span>
+                        <span>Ouvir</span>
+                    </button>
+                </div>
+                <div class="mc-xp-bar-container">
+                    <div id="xp-progress-fill" class="mc-xp-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Área Principal do Desafio -->
+            <div class="mc-panel p-4 sm:p-6 flex flex-col gap-4">
+                
+                <!-- Personagens Chip e Milo com Balão de Fala -->
+                <div class="flex items-center justify-between gap-2 sm:gap-4">
+                    <!-- Personagem Chip (Tema Laranja) -->
+                    <div class="flex flex-col items-center flex-shrink-0">
+                        <div id="chip-frame" class="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl bg-orange-200 border-3 border-orange-600 overflow-hidden shadow-md flex items-center justify-center">
+                            <img 
+                                id="img-chip" 
+                                src="img/chip.webp" 
+                                alt="Chip" 
+                                class="w-full h-full object-contain p-1"
+                                onerror="handleImageFallback(this, 'chip1')"
+                            >
+                        </div>
+                        <span class="mt-1 bg-orange-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full border border-orange-900 shadow-sm">Chip</span>
+                    </div>
+
+                    <!-- Balão de Pergunta / Incentivo -->
+                    <div class="speech-bubble flex-1 p-3 sm:p-4 text-center flex flex-col items-center justify-center min-h-[88px] sm:min-h-[110px]">
+                        <p id="question-prompt" class="text-lg sm:text-2xl md:text-3xl font-bold text-gray-900 leading-snug">
+                            Quantos blocos você vê?
+                        </p>
+                        <p id="feedback-subtext" class="text-sm sm:text-base font-semibold text-emerald-700 mt-1 hidden">
+                            Muito bem!
+                        </p>
+                    </div>
+
+                    <!-- Personagem Milo (Tema Azul Claro) -->
+                    <div class="flex flex-col items-center flex-shrink-0">
+                        <div id="milo-frame" class="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl bg-sky-200 border-3 border-sky-500 overflow-hidden shadow-md flex items-center justify-center">
+                            <img 
+                                id="img-milo" 
+                                src="img/milo.webp" 
+                                alt="Milo" 
+                                class="w-full h-full object-contain p-1"
+                                onerror="handleImageFallback(this, 'milo1')"
+                            >
+                        </div>
+                        <span class="mt-1 bg-sky-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full border border-sky-900 shadow-sm">Milo</span>
+                    </div>
+                </div>
+
+                <!-- Área Visual de Apoio (Blocos de Minecraft / Conta Matemática) -->
+                <div id="visual-aid-box" class="mc-panel-dark p-3 sm:p-5 min-h-[130px] sm:min-h-[160px] flex flex-col items-center justify-center gap-3 text-white">
+                    <!-- Preenchido dinamicamente via JavaScript -->
+                </div>
+
+                <!-- Opções de Resposta Grandes (Touch-Friendly) -->
+                <div id="answers-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-1">
+                    <!-- Botões gerados dinamicamente -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== TELA 3: VITÓRIA E RECOMPENSA ==================== -->
+        <section id="screen-reward" class="w-full hidden flex-col items-center">
+            <div class="mc-panel w-full max-w-2xl p-5 sm:p-8 text-center flex flex-col items-center gap-4">
+                
+                <div class="bg-[#5D9C31] text-white font-pixel text-sm sm:text-lg px-4 py-2 rounded-xl border-3 border-[#1E1E1E] shadow">
+                    🎉 MISSÃO CONCLUÍDA! 🎉
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">
+                    Parabéns! Você ajudou o Chip e o Milo!
+                </h2>
+
+                <!-- Área do Tesouro Ganho -->
+                <div class="mc-panel-dark w-full p-5 sm:p-6 flex flex-col items-center justify-center gap-3">
+                    <p class="text-amber-300 font-bold text-base sm:text-lg uppercase tracking-wider">
+                        Você encontrou um tesouro no baú:
+                    </p>
+
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl bg-gradient-to-b from-amber-500/20 to-yellow-300/10 border-4 border-amber-400 flex items-center justify-center animate-chest">
+                        <img 
+                            id="reward-item-img" 
+                            src="img/diamond.webp" 
+                            alt="Tesouro ganho" 
+                            class="w-24 h-24 sm:w-32 sm:h-32 object-contain animate-shine"
+                        >
+                    </div>
+
+                    <div id="reward-item-name" class="font-pixel text-base sm:text-xl text-cyan-300 text-mc-shadow mt-1">
+                        1x Diamante!
+                    </div>
+                </div>
+
+                <!-- Chip e Milo comemorando -->
+                <div class="flex items-center justify-center gap-6 my-1">
+                    <img src="img/chip2.webp" alt="Chip Feliz" class="w-20 h-20 sm:w-24 sm:h-24 object-contain animate-bounce" onerror="handleImageFallback(this, 'chip2')">
+                    <p class="text-base sm:text-lg font-bold text-gray-800 max-w-xs">
+                        "Incrível! Guardamos esse tesouro no seu baú!"
+                    </p>
+                    <img src="img/milo2.webp" alt="Milo Feliz" class="w-20 h-20 sm:w-24 sm:h-24 object-contain animate-bounce" onerror="handleImageFallback(this, 'milo2')">
+                </div>
+
+                <!-- Botões de Ação Pós-Jogo -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mt-2">
+                    <button onclick="playAgainSameLevel()" class="mc-btn mc-btn-green py-3.5 px-5 text-lg sm:text-xl font-bold flex items-center justify-center gap-2">
+                        <span>🔄</span>
+                        <span>Jogar Novamente</span>
+                    </button>
+                    <button onclick="goHome()" class="mc-btn mc-btn-blue py-3.5 px-5 text-lg sm:text-xl font-bold flex items-center justify-center gap-2">
+                        <span>🗺️</span>
+                        <span>Escolher Nível</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL DO BAÚ DE TESOUROS ==================== -->
+    <div id="modal-chest" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4">
+        <div class="mc-panel w-full max-w-lg p-5 sm:p-6 relative">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-pixel text-base sm:text-xl text-amber-800 flex items-center gap-2">
+                    <span>🧰</span> Meu Baú
+                </h3>
+                <button onclick="closeChestModal()" class="mc-btn bg-red-600 px-3 py-1.5 font-bold text-base">
+                    ✖
+                </button>
+            </div>
+
+            <p class="text-gray-700 font-semibold text-sm sm:text-base mb-4">
+                Complete as missões com o Chip e o Milo para colecionar minerais raros!
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-5">
+                <!-- Slot Diamante -->
+                <div class="mc-slot p-3 flex items-center gap-3">
+                    <img src="img/diamond.webp" alt="Diamante" class="w-12 h-12 sm:w-14 sm:h-14 object-contain" onerror="handleImageFallback(this, 'diamond')">
+                    <div>
+                        <div class="text-xs sm:text-sm font-bold text-gray-900">Diamante</div>
+                        <div id="modal-count-diamond" class="font-pixel text-lg sm:text-xl text-cyan-800">0</div>
+                    </div>
+                </div>
+
+                <!-- Slot Esmeralda -->
+                <div class="mc-slot p-3 flex items-center gap-3">
+                    <img src="img/emerald.webp" alt="Esmeralda" class="w-12 h-12 sm:w-14 sm:h-14 object-contain" onerror="handleImageFallback(this, 'emerald')">
+                    <div>
+                        <div class="text-xs sm:text-sm font-bold text-gray-900">Esmeralda</div>
+                        <div id="modal-count-emerald" class="font-pixel text-lg sm:text-xl text-emerald-800">0</div>
+                    </div>
+                </div>
+
+                <!-- Slot Ouro -->
+                <div class="mc-slot p-3 flex items-center gap-3">
+                    <img src="img/gold.webp" alt="Ouro" class="w-12 h-12 sm:w-14 sm:h-14 object-contain" onerror="handleImageFallback(this, 'gold')">
+                    <div>
+                        <div class="text-xs sm:text-sm font-bold text-gray-900">Ouro</div>
+                        <div id="modal-count-gold" class="font-pixel text-lg sm:text-xl text-amber-700">0</div>
+                    </div>
+                </div>
+
+                <!-- Slot Ferro -->
+                <div class="mc-slot p-3 flex items-center gap-3">
+                    <img src="img/iron.png" alt="Ferro" class="w-12 h-12 sm:w-14 sm:h-14 object-contain" onerror="handleImageFallback(this, 'iron')">
+                    <div>
+                        <div class="text-xs sm:text-sm font-bold text-gray-900">Ferro</div>
+                        <div id="modal-count-iron" class="font-pixel text-lg sm:text-xl text-gray-700">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+                <button onclick="closeChestModal()" class="mc-btn mc-btn-green w-full py-3 text-lg font-bold">
+                    Fechar Baú
+                </button>
+
+                <!-- Botão e confirmação para limpar histórico e baú -->
+                <button id="btn-reset-prompt" onclick="showResetConfirm()" class="mc-btn bg-red-600 w-full py-2.5 text-sm sm:text-base font-bold flex items-center justify-center gap-2">
+                    <span>🗑️</span>
+                    <span>Limpar Histórico e Baú</span>
+                </button>
+
+                <div id="reset-confirm-box" class="hidden bg-red-100 border-2 border-red-500 rounded-xl p-3 text-center">
+                    <p class="text-xs sm:text-sm font-bold text-red-900 mb-2">
+                        Tem certeza? Isso vai apagar todos os tesouros e estrelas!
+                    </p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="confirmResetProgress()" class="mc-btn bg-red-600 py-2 text-xs sm:text-sm font-bold">
+                            Sim, Apagar Tudo
+                        </button>
+                        <button onclick="cancelResetConfirm()" class="mc-btn mc-btn-wood py-2 text-xs sm:text-sm font-bold">
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. SISTEMA DE ÁUDIO 8-BIT (WEB AUDIO API) & SÍNTESE DE VOZ (PT-BR)
+           ========================================================================= */
+        let audioCtx = null;
+        let sfxEnabled = true;
+        let voiceEnabled = true;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type, duration, startTimeOffset = 0, volume = 0.15) {
+            if (!sfxEnabled) return;
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const startTime = audioCtx.currentTime + startTimeOffset;
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            } catch (e) {
+                // Ignora bloqueios de áudio antes da primeira interação
+            }
+        }
+
+        function playAudioFile(src, fallbackFn) {
+            if (!sfxEnabled) return;
+            try {
+                const audio = new Audio(src);
+                audio.volume = 0.85;
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        if (typeof fallbackFn === 'function') fallbackFn();
+                    });
+                }
+            } catch (e) {
+                if (typeof fallbackFn === 'function') fallbackFn();
+            }
+        }
+
+        const CORRECT_SOUNDS = [
+            'audio/acerto1.wav',
+            'audio/acerto2.wav',
+            'audio/acerto3.wav'
+        ];
+
+        const SFX = {
+            click: () => playTone(520, 'square', 0.06, 0, 0.08),
+            pop: () => playTone(680, 'triangle', 0.08, 0, 0.12),
+            correct: () => {
+                const chosenFile = CORRECT_SOUNDS[Math.floor(Math.random() * CORRECT_SOUNDS.length)];
+                playAudioFile(chosenFile, () => {
+                    // Fallback sintetizado caso o arquivo .wav não exista no ambiente
+                    playTone(587.33, 'sine', 0.14, 0, 0.16);
+                    playTone(880.00, 'sine', 0.25, 0.11, 0.16);
+                });
+            },
+            wrong: () => {
+                playAudioFile('audio/erro1.wav', () => {
+                    // Fallback sintetizado caso o arquivo .wav não exista no ambiente
+                    playTone(220, 'sawtooth', 0.16, 0, 0.10);
+                    playTone(175, 'sawtooth', 0.22, 0.13, 0.10);
+                });
+            },
+            chest: () => {
+                // Fanfarra de vitória / baú aberto
+                playTone(523.25, 'square', 0.12, 0.00, 0.12); // C5
+                playTone(659.25, 'square', 0.12, 0.12, 0.12); // E5
+                playTone(783.99, 'square', 0.12, 0.24, 0.12); // G5
+                playTone(1046.50, 'square', 0.35, 0.36, 0.15); // C6
+            }
+        };
+
+        /**
+         * Narração em Português do Brasil para auxiliar crianças a partir de 5 anos
+         */
+        function speakText(text) {
+            if (!voiceEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 0.95; // Ritmo levemente mais pausado para crianças
+                utterance.pitch = 1.1;
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                // Fallback silencioso
+            }
+        }
+
+        function toggleSfx() {
+            sfxEnabled = !sfxEnabled;
+            document.getElementById('sfx-icon').textContent = sfxEnabled ? '🔊' : '🔇';
+            document.getElementById('sfx-label').textContent = sfxEnabled ? 'Sons: ON' : 'Sons: OFF';
+            if (sfxEnabled) SFX.click();
+        }
+
+        function toggleVoice() {
+            voiceEnabled = !voiceEnabled;
+            document.getElementById('voice-icon').textContent = voiceEnabled ? '🗣️' : '🤐';
+            document.getElementById('voice-label').textContent = voiceEnabled ? 'Voz: ON' : 'Voz: OFF';
+            SFX.click();
+            if (voiceEnabled) {
+                speakText('Voz ativada!');
+            } else if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        /* =========================================================================
+           3. ESTADO DO JOGO & INVENTÁRIO PERSISTENTE (LOCALSTORAGE)
+           ========================================================================= */
+        const STORAGE_KEY = 'chip_milo_math_save_v1';
+
+        const REWARDS_CATALOG = [
+            {
+                id: 'diamond',
+                name: '1x Diamante',
+                img: 'img/diamond.webp',
+                colorClass: 'text-cyan-300'
+            },
+            {
+                id: 'emerald',
+                name: '1x Esmeralda',
+                img: 'img/emerald.webp',
+                colorClass: 'text-emerald-400'
+            },
+            {
+                id: 'gold',
+                name: '1x Lingote de Ouro',
+                img: 'img/gold.webp',
+                colorClass: 'text-yellow-300'
+            },
+            {
+                id: 'iron',
+                name: '1x Lingote de Ferro',
+                img: 'img/iron.png',
+                colorClass: 'text-gray-200'
+            }
+        ];
+
+        let gameData = {
+            inventory: {
+                diamond: 0,
+                emerald: 0,
+                gold: 0,
+                iron: 0
+            },
+            completedLevels: {
+                1: 0,
+                2: 0,
+                3: 0,
+                4: 0
+            }
+        };
+
+        // Estado da sessão atual
+        const QUESTIONS_PER_SESSION = 6;
+        let currentSession = {
+            level: 1,
+            questionIndex: 0,
+            currentQuestion: null,
+            isLocked: false,
+            usedKeys: new Set()
+        };
+
+        function loadGameData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed.inventory) {
+                        gameData.inventory = { ...gameData.inventory, ...parsed.inventory };
+                    }
+                    if (parsed.completedLevels) {
+                        gameData.completedLevels = { ...gameData.completedLevels, ...parsed.completedLevels };
+                    }
+                }
+            } catch (e) {
+                console.warn('Não foi possível carregar dados salvos:', e);
+            }
+            updateInventoryUI();
+        }
+
+        function saveGameData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(gameData));
+            } catch (e) {
+                console.warn('Não foi possível salvar dados:', e);
+            }
+            updateInventoryUI();
+        }
+
+        function updateInventoryUI() {
+            const { diamond, emerald, gold, iron } = gameData.inventory;
+            const total = diamond + emerald + gold + iron;
+
+            document.getElementById('header-total-items').textContent = total;
+            document.getElementById('inv-home-diamond').textContent = diamond;
+            document.getElementById('inv-home-emerald').textContent = emerald;
+            document.getElementById('inv-home-gold').textContent = gold;
+            document.getElementById('inv-home-iron').textContent = iron;
+
+            document.getElementById('modal-count-diamond').textContent = diamond;
+            document.getElementById('modal-count-emerald').textContent = emerald;
+            document.getElementById('modal-count-gold').textContent = gold;
+            document.getElementById('modal-count-iron').textContent = iron;
+
+            // Atualiza estrelas de conclusão nos botões de nível
+            for (let lvl = 1; lvl <= 4; lvl++) {
+                const count = gameData.completedLevels[lvl] || 0;
+                const el = document.getElementById(`stars-lvl-${lvl}`);
+                if (el) {
+                    el.textContent = count > 0 ? `⭐ x${count}` : '';
+                }
+            }
+        }
+
+        /* =========================================================================
+           4. GERADOR DE QUESTÕES POR NÍVEL (PEDAGÓGICO E VISUAL)
+           ========================================================================= */
+        const BLOCK_THEMES = [
+            { name: 'bloco de grama', bg: 'linear-gradient(180deg, #5D9C31 35%, #866043 35%)', emoji: '🟩' },
+            { name: 'bloco de ouro', bg: 'linear-gradient(180deg, #FDE047 0%, #EAB308 100%)', emoji: '🟨' },
+            { name: 'bloco de diamante', bg: 'linear-gradient(180deg, #67E8F9 0%, #06B6D4 100%)', emoji: '🟦' },
+            { name: 'bloco de redstone', bg: 'linear-gradient(180deg, #F87171 0%, #DC2626 100%)', emoji: '🟥' },
+            { name: 'bloco de esmeralda', bg: 'linear-gradient(180deg, #6EE7B7 0%, #10B981 100%)', emoji: '💚' }
+        ];
+
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        /**
+         * Gera 4 opções únicas contendo sempre a resposta correta e 3 distratores próximos
+         */
+        function generateOptions(correctAnswer, minVal, maxVal) {
+            const options = new Set([correctAnswer]);
+
+            // Tenta primeiro números próximos para estimular atenção
+            const nearbyOffsets = [-2, -1, 1, 2, 3, -3, 4, -4, 5, -5];
+            for (const offset of nearbyOffsets.sort(() => Math.random() - 0.5)) {
+                if (options.size >= 4) break;
+                const candidate = correctAnswer + offset;
+                if (candidate >= minVal && candidate <= maxVal) {
+                    options.add(candidate);
+                }
+            }
+
+            // Garante preenchimento caso o intervalo seja pequeno
+            while (options.size < 4) {
+                options.add(randInt(minVal, maxVal));
+            }
+
+            return Array.from(options).sort(() => Math.random() - 0.5);
+        }
+
+        /**
+         * Cria uma nova questão respeitando estritamente as regras dos 4 níveis:
+         * Nível 1: Identificação de números de 0 a 9
+         * Nível 2: Identificação de números de 0 a 30
+         * Nível 3: Soma de números positivos de 0 a 9
+         * Nível 4: Soma e subtração de números, com resultado entre 0 e 30
+         */
+        function buildQuestionForLevel(level) {
+            const theme = BLOCK_THEMES[randInt(0, BLOCK_THEMES.length - 1)];
+
+            // --- NÍVEL 1: Identificação de números de 0 a 9 ---
+            if (level === 1) {
+                let target = randInt(0, 9);
+                // Evita repetir o mesmo número seguido
+                let attempts = 0;
+                while (currentSession.usedKeys.has(`1-${target}`) && attempts < 20) {
+                    target = randInt(0, 9);
+                    attempts++;
+                }
+                currentSession.usedKeys.add(`1-${target}`);
+
+                const mode = Math.random() < 0.65 ? 'count' : 'find';
+
+                if (mode === 'count') {
+                    return {
+                        level: 1,
+                        type: 'count-small',
+                        answer: target,
+                        count: target,
+                        theme,
+                        promptText: target === 0
+                            ? 'Nenhum bloco aqui! Qual é esse número?'
+                            : 'Quantos blocos você vê?',
+                        speechText: target === 0
+                            ? 'Nenhum bloco aqui! Qual é esse número?'
+                            : 'Quantos blocos você vê?',
+                        options: generateOptions(target, 0, 9)
+                    };
+                } else {
+                    return {
+                        level: 1,
+                        type: 'recognize-number',
+                        answer: target,
+                        word: `NÚMERO ${target}`,
+                        theme,
+                        promptText: `Toque no número ${target}!`,
+                        speechText: `Toque no número ${target}!`,
+                        options: generateOptions(target, 0, 9)
+                    };
+                }
+            }
+
+            // --- NÍVEL 2: Identificação de números de 0 a 20 ---
+            if (level === 2) {
+                // Foca mais em 10 a 20, mas inclui 0 a 9 conforme solicitado ("0 a 20")
+                let target = Math.random() < 0.2 ? randInt(0, 9) : randInt(10, 20);
+                let attempts = 0;
+                while (currentSession.usedKeys.has(`2-${target}`) && attempts < 20) {
+                    target = Math.random() < 0.2 ? randInt(0, 9) : randInt(10, 20);
+                    attempts++;
+                }
+                currentSession.usedKeys.add(`2-${target}`);
+
+                const mode = Math.random() < 0.55 ? 'bundles' : 'find';
+
+                if (mode === 'bundles') {
+                    return {
+                        level: 2,
+                        type: 'count-bundles',
+                        answer: target,
+                        count: target,
+                        theme,
+                        promptText: target === 0
+                            ? 'Nenhum bloco na mesa! Qual é esse número?'
+                            : 'Conte os grupinhos de 10 e os blocos soltos!',
+                        speechText: target === 0
+                            ? 'Nenhum bloco na mesa! Qual é esse número?'
+                            : 'Conte os grupinhos de 10 e os blocos soltos!',
+                        options: generateOptions(target, 0, 20)
+                    };
+                } else {
+                    return {
+                        level: 2,
+                        type: 'recognize-number',
+                        answer: target,
+                        word: `NÚMERO ${target}`,
+                        theme,
+                        promptText: `Toque no número ${target}!`,
+                        speechText: `Toque no número ${target}!`,
+                        options: generateOptions(target, 0, 20)
+                    };
+                }
+            }
+
+            // --- NÍVEL 3: Soma de números positivos de 0 a 9 ---
+            if (level === 3) {
+                // Parcelas de 0 a 9 (ex: 3 + 4 = 7, ou 6 + 5 = 11)
+                let a = randInt(0, 9);
+                let b = randInt(0, 9);
+                let attempts = 0;
+                while (currentSession.usedKeys.has(`3-${a}+${b}`) && attempts < 20) {
+                    a = randInt(0, 9);
+                    b = randInt(0, 9);
+                    attempts++;
+                }
+                currentSession.usedKeys.add(`3-${a}+${b}`);
+
+                const answer = a + b;
+                return {
+                    level: 3,
+                    type: 'addition-visual',
+                    a,
+                    b,
+                    answer,
+                    theme,
+                    promptText: `Quanto é ${a} + ${b}?`,
+                    speechText: `Quanto é ${a} mais ${b}?`,
+                    options: generateOptions(answer, 0, 18)
+                };
+            }
+
+            // --- NÍVEL 4: Soma e subtração de números, com resultado entre 0 e 30 ---
+            if (level === 4) {
+                const isAddition = Math.random() < 0.5;
+                let a, b, answer;
+
+                if (isAddition) {
+                    // Soma com resultado entre 0 e 30
+                    answer = randInt(2, 30);
+                    a = randInt(0, answer);
+                    b = answer - a;
+                } else {
+                    // Subtração com minuendo até 30 e resultado >= 0 (entre 0 e 30)
+                    a = randInt(1, 30);
+                    b = randInt(0, a);
+                    answer = a - b;
+                }
+
+                const opSymbol = isAddition ? '+' : '-';
+                const opSpeech = isAddition ? 'mais' : 'menos';
+
+                return {
+                    level: 4,
+                    type: isAddition ? 'addition-30' : 'subtraction-30',
+                    a,
+                    b,
+                    opSymbol,
+                    answer,
+                    theme,
+                    promptText: `Quanto é ${a} ${opSymbol} ${b}?`,
+                    speechText: `Quanto é ${a} ${opSpeech} ${b}?`,
+                    options: generateOptions(answer, 0, 30)
+                };
+            }
+        }
+
+        /* =========================================================================
+           5. RENDERIZAÇÃO VISUAL DAS QUESTÕES E INTERAÇÃO TOUCH
+           ========================================================================= */
+        function createInteractiveBlock(bgStyle, isMini = false) {
+            const block = document.createElement('div');
+            block.className = isMini ? 'mini-block' : 'count-block cursor-pointer';
+            block.style.background = bgStyle;
+            if (!isMini) {
+                // Permite que a criança toque nos blocos para contar e marcar os já clicados (sem desmarcar)
+                block.addEventListener('click', () => {
+                    if (!block.classList.contains('counted')) {
+                        SFX.pop();
+                        block.classList.add('counted');
+                    }
+                });
+            }
+            return block;
+        }
+
+        function renderVisualAid(q) {
+            const box = document.getElementById('visual-aid-box');
+            box.innerHTML = '';
+
+            // Nível 1: Contagem de 0 a 9 blocos grandes tocáveis
+            if (q.type === 'count-small') {
+                if (q.count === 0) {
+                    box.innerHTML = `
+                        <div class="text-4xl sm:text-5xl opacity-75">🈳</div>
+                        <span class="text-sm sm:text-base text-gray-300 font-semibold">Nenhum bloco aqui (Zero!)</span>
+                    `;
+                    return;
+                }
+                const row = document.createElement('div');
+                row.className = 'flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-md';
+                for (let i = 0; i < q.count; i++) {
+                    row.appendChild(createInteractiveBlock(q.theme.bg, false));
+                }
+                box.appendChild(row);
+
+                const hint = document.createElement('span');
+                hint.className = 'text-xs sm:text-sm text-amber-200 font-medium';
+                hint.textContent = '💡 Dica: Toque em cada bloco para contar!';
+                box.appendChild(hint);
+                return;
+            }
+
+            // Nível 1 ou 2: Reconhecimento de número pedido
+            if (q.type === 'recognize-number') {
+                box.innerHTML = `
+                    <div class="flex items-center gap-3 bg-black/40 px-5 py-3 rounded-2xl border-2 border-amber-400/60">
+                        <span class="text-3xl sm:text-4xl">🧭</span>
+                        <span class="font-pixel text-lg sm:text-2xl text-yellow-300 tracking-wider">${q.word}</span>
+                    </div>
+                    <span class="text-xs sm:text-sm text-gray-300">Escolha o botão com o número certo abaixo!</span>
+                `;
+                return;
+            }
+
+            // Nível 2: Contagem de 0 a 30 agrupada em dezenas (grupos de 10 + unidades)
+            if (q.type === 'count-bundles') {
+                if (q.count === 0) {
+                    box.innerHTML = `
+                        <div class="text-4xl opacity-75">🈳</div>
+                        <span class="text-base text-gray-300 font-semibold">Zero blocos!</span>
+                    `;
+                    return;
+                }
+
+                const tens = Math.floor(q.count / 10);
+                const ones = q.count % 10;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'flex flex-wrap items-center justify-center gap-3 sm:gap-4';
+
+                // Renderiza pacotes de 10 blocos
+                for (let t = 0; t < tens; t++) {
+                    const bundle = document.createElement('div');
+                    bundle.className = 'ten-bundle items-center justify-center relative';
+                    for (let i = 0; i < 10; i++) {
+                        bundle.appendChild(createInteractiveBlock(q.theme.bg, true));
+                    }
+                    const badge = document.createElement('span');
+                    badge.className = 'w-full text-center text-[11px] font-bold text-yellow-200 mt-0.5';
+                    badge.textContent = '10';
+                    bundle.appendChild(badge);
+                    wrapper.appendChild(bundle);
+                }
+
+                // Renderiza unidades restantes
+                if (ones > 0) {
+                    const onesGroup = document.createElement('div');
+                    onesGroup.className = 'flex flex-wrap items-center justify-center gap-1.5 max-w-[140px]';
+                    for (let o = 0; o < ones; o++) {
+                        onesGroup.appendChild(createInteractiveBlock(q.theme.bg, false));
+                    }
+                    wrapper.appendChild(onesGroup);
+                }
+
+                box.appendChild(wrapper);
+                return;
+            }
+
+            // Nível 3: Soma visual de 0 a 9 (Blocos do Chip [Laranja] + Blocos do Milo [Azul Claro])
+            if (q.type === 'addition-visual') {
+                const container = document.createElement('div');
+                container.className = 'flex flex-wrap items-center justify-center gap-3 sm:gap-5 w-full';
+
+                const chipOrangeBg = 'linear-gradient(180deg, #FB923C 0%, #EA580C 100%)';
+                const miloLightBlueBg = 'linear-gradient(180deg, #7DD3FC 0%, #0284C7 100%)';
+
+                // Lado A (Chip - Laranja)
+                const groupA = document.createElement('div');
+                groupA.className = 'flex flex-col items-center bg-orange-950/40 p-2.5 rounded-xl border-2 border-orange-500/60 min-w-[90px]';
+                const blocksA = document.createElement('div');
+                blocksA.className = 'flex flex-wrap justify-center gap-1.5 max-w-[130px] min-h-[34px] items-center';
+                if (q.a === 0) {
+                    blocksA.innerHTML = '<span class="text-xs text-orange-200">vazio</span>';
+                } else {
+                    for (let i = 0; i < q.a; i++) blocksA.appendChild(createInteractiveBlock(chipOrangeBg, false));
+                }
+                const labelA = document.createElement('span');
+                labelA.className = 'font-pixel text-base sm:text-lg text-orange-300 mt-1.5';
+                labelA.textContent = q.a;
+                groupA.append(blocksA, labelA);
+
+                // Sinal +
+                const plus = document.createElement('div');
+                plus.className = 'font-pixel text-2xl sm:text-3xl text-yellow-300';
+                plus.textContent = '+';
+
+                // Lado B (Milo - Azul Claro)
+                const groupB = document.createElement('div');
+                groupB.className = 'flex flex-col items-center bg-sky-950/40 p-2.5 rounded-xl border-2 border-sky-400/60 min-w-[90px]';
+                const blocksB = document.createElement('div');
+                blocksB.className = 'flex flex-wrap justify-center gap-1.5 max-w-[130px] min-h-[34px] items-center';
+                if (q.b === 0) {
+                    blocksB.innerHTML = '<span class="text-xs text-sky-200">vazio</span>';
+                } else {
+                    for (let i = 0; i < q.b; i++) blocksB.appendChild(createInteractiveBlock(miloLightBlueBg, false));
+                }
+                const labelB = document.createElement('span');
+                labelB.className = 'font-pixel text-base sm:text-lg text-sky-300 mt-1.5';
+                labelB.textContent = q.b;
+                groupB.append(blocksB, labelB);
+
+                // Sinal = ?
+                const equals = document.createElement('div');
+                equals.className = 'font-pixel text-2xl sm:text-3xl text-cyan-300';
+                equals.textContent = '= ?';
+
+                container.append(groupA, plus, groupB, equals);
+                box.appendChild(container);
+                return;
+            }
+
+            // Nível 4: Soma e Subtração até 30 com equação clara + mini blocos de apoio
+            if (q.type === 'addition-30' || q.type === 'subtraction-30') {
+                const eqRow = document.createElement('div');
+                eqRow.className = 'flex items-center justify-center gap-3 sm:gap-5 bg-black/40 px-5 py-3 rounded-2xl border-2 border-purple-400/50';
+                eqRow.innerHTML = `
+                    <span class="font-pixel text-2xl sm:text-4xl text-white">${q.a}</span>
+                    <span class="font-pixel text-2xl sm:text-4xl ${q.opSymbol === '+' ? 'text-green-400' : 'text-rose-400'}">${q.opSymbol}</span>
+                    <span class="font-pixel text-2xl sm:text-4xl text-white">${q.b}</span>
+                    <span class="font-pixel text-2xl sm:text-4xl text-yellow-300">= ?</span>
+                `;
+                box.appendChild(eqRow);
+
+                // Apoio visual adaptado para soma ou subtração
+                const aidRow = document.createElement('div');
+                aidRow.className = 'flex flex-wrap items-center justify-center gap-1.5 max-w-lg mt-1';
+
+                if (q.type === 'subtraction-30' && q.a <= 20) {
+                    // Mostra os blocos iniciais e risca os blocos subtraídos para facilitar a visualização!
+                    for (let i = 0; i < q.a; i++) {
+                        const isRemoved = i >= (q.a - q.b);
+                        const mb = createInteractiveBlock(isRemoved ? '#EF4444' : '#4ADE80', true);
+                        if (isRemoved) {
+                            mb.style.opacity = '0.45';
+                            mb.style.textDecoration = 'line-through';
+                        }
+                        aidRow.appendChild(mb);
+                    }
+                    box.appendChild(aidRow);
+                } else if (q.type === 'addition-30' && (q.a + q.b) <= 20) {
+                    for (let i = 0; i < q.a; i++) aidRow.appendChild(createInteractiveBlock('#4ADE80', true));
+                    const sep = document.createElement('span');
+                    sep.className = 'mx-1 font-bold text-yellow-300';
+                    sep.textContent = '+';
+                    aidRow.appendChild(sep);
+                    for (let i = 0; i < q.b; i++) aidRow.appendChild(createInteractiveBlock('#FACC15', true));
+                    box.appendChild(aidRow);
+                } else {
+                    const tip = document.createElement('span');
+                    tip.className = 'text-xs sm:text-sm text-purple-200 font-medium';
+                    tip.textContent = q.opSymbol === '+'
+                        ? `💡 Dica: Comece no ${q.a} e conte mais ${q.b} para frente!`
+                        : `💡 Dica: Comece no ${q.a} e tire ${q.b}!`;
+                    box.appendChild(tip);
+                }
+            }
+        }
+
+        /* =========================================================================
+           6. FLUXO DE TELAS, EXPRESSÕES DOS PERSONAGENS E VALIDAÇÃO
+           ========================================================================= */
+        function setCharactersMood(mood) {
+            const imgChip = document.getElementById('img-chip');
+            const imgMilo = document.getElementById('img-milo');
+            const chipFrame = document.getElementById('chip-frame');
+            const miloFrame = document.getElementById('milo-frame');
+
+            if (mood === 'happy') {
+                // Alterna para chip2.webp e milo2.webp na comemoração
+                imgChip.onerror = () => handleImageFallback(imgChip, 'chip2');
+                imgMilo.onerror = () => handleImageFallback(imgMilo, 'milo2');
+                imgChip.src = 'img/chip2.webp';
+                imgMilo.src = 'img/milo2.webp';
+                chipFrame.classList.add('animate-celebrate');
+                miloFrame.classList.add('animate-celebrate');
+            } else {
+                // Estado normal: chip.webp e milo.webp
+                imgChip.onerror = () => handleImageFallback(imgChip, 'chip1');
+                imgMilo.onerror = () => handleImageFallback(imgMilo, 'milo1');
+                imgChip.src = 'img/chip.webp';
+                imgMilo.src = 'img/milo.webp';
+                chipFrame.classList.remove('animate-celebrate');
+                miloFrame.classList.remove('animate-celebrate');
+            }
+        }
+
+        function showScreen(screenId) {
+            ['screen-home', 'screen-game', 'screen-reward'].forEach(id => {
+                const el = document.getElementById(id);
+                if (id === screenId) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+
+            const btnHome = document.getElementById('btn-home');
+            const spacer = document.getElementById('header-spacer');
+            if (screenId === 'screen-home') {
+                btnHome.classList.add('hidden');
+                spacer.classList.remove('hidden');
+            } else {
+                btnHome.classList.remove('hidden');
+                spacer.classList.add('hidden');
+            }
+        }
+
+        function goHome() {
+            SFX.click();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            showScreen('screen-home');
+            updateInventoryUI();
+        }
+
+        function startLevel(level) {
+            initAudioContext();
+            SFX.click();
+
+            currentSession = {
+                level: level,
+                questionIndex: 0,
+                currentQuestion: null,
+                isLocked: false,
+                usedKeys: new Set()
+            };
+
+            const levelNames = {
+                1: 'Nível 1: Números 0 a 9',
+                2: 'Nível 2: Números 0 a 20',
+                3: 'Nível 3: Somas 0 a 9',
+                4: 'Nível 4: Soma e Subtração'
+            };
+
+            document.getElementById('game-level-badge').textContent = levelNames[level];
+            document.getElementById('question-total').textContent = QUESTIONS_PER_SESSION;
+
+            showScreen('screen-game');
+            loadNextQuestion();
+        }
+
+        function playAgainSameLevel() {
+            startLevel(currentSession.level);
+        }
+
+        function loadNextQuestion() {
+            if (currentSession.questionIndex >= QUESTIONS_PER_SESSION) {
+                finishSessionAndAwardBonus();
+                return;
+            }
+
+            currentSession.isLocked = false;
+            setCharactersMood('normal');
+
+            // Atualiza barra de progresso
+            const currentNum = currentSession.questionIndex + 1;
+            document.getElementById('question-current').textContent = currentNum;
+            const pct = (currentSession.questionIndex / QUESTIONS_PER_SESSION) * 100;
+            document.getElementById('xp-progress-fill').style.width = `${pct}%`;
+
+            // Gera nova questão
+            const q = buildQuestionForLevel(currentSession.level);
+            currentSession.currentQuestion = q;
+
+            document.getElementById('question-prompt').textContent = q.promptText;
+            const subtext = document.getElementById('feedback-subtext');
+            subtext.classList.add('hidden');
+
+            renderVisualAid(q);
+            renderAnswerButtons(q);
+
+            // Lê a pergunta em voz alta
+            speakText(q.speechText);
+        }
+
+        function repeatQuestionSpeech() {
+            SFX.click();
+            if (currentSession.currentQuestion) {
+                speakText(currentSession.currentQuestion.speechText);
+            }
+        }
+
+        function renderAnswerButtons(q) {
+            const grid = document.getElementById('answers-grid');
+            grid.innerHTML = '';
+
+            q.options.forEach(optionVal => {
+                const btn = document.createElement('button');
+                btn.className = 'mc-btn mc-btn-answer py-4 sm:py-6 px-3 text-3xl sm:text-4xl md:text-5xl font-pixel flex items-center justify-center';
+                btn.textContent = optionVal;
+                btn.addEventListener('click', () => handleAnswerSelection(btn, optionVal));
+                grid.appendChild(btn);
+            });
+        }
+
+        const PRAISE_MESSAGES = [
+            'Isso mesmo! Muito bem!',
+            'Acertou! O Chip e o Milo adoraram!',
+            'Sensacional! Você é demais!',
+            'Perfeito! Continue assim!',
+            'Mandou super bem!'
+        ];
+
+        const ENCOURAGE_MESSAGES = [
+            'Quase lá! Tente contar de novo!',
+            'Ops! Não foi esse, tente outro botão!',
+            'Você consegue! Olhe os blocos e tente novamente!'
+        ];
+
+        function handleAnswerSelection(buttonEl, selectedValue) {
+            if (currentSession.isLocked) return;
+
+            const q = currentSession.currentQuestion;
+            const subtext = document.getElementById('feedback-subtext');
+
+            if (selectedValue === q.answer) {
+                // RESPOSTA CORRETA
+                currentSession.isLocked = true;
+                buttonEl.classList.add('mc-btn-correct');
+                SFX.correct();
+                setCharactersMood('happy');
+
+                const praise = PRAISE_MESSAGES[randInt(0, PRAISE_MESSAGES.length - 1)];
+                subtext.textContent = `⭐ ${praise}`;
+                subtext.className = 'text-sm sm:text-lg font-bold text-emerald-700 mt-1';
+                subtext.classList.remove('hidden');
+
+                // Atualiza barra de progresso imediatamente
+                currentSession.questionIndex++;
+                const pct = (currentSession.questionIndex / QUESTIONS_PER_SESSION) * 100;
+                document.getElementById('xp-progress-fill').style.width = `${pct}%`;
+
+                setTimeout(() => {
+                    loadNextQuestion();
+                }, 1550);
+
+            } else {
+                // RESPOSTA INCORRETA (Incentivo gentil sem punição)
+                buttonEl.classList.add('mc-btn-wrong');
+                buttonEl.disabled = true;
+                SFX.wrong();
+
+                const encourage = ENCOURAGE_MESSAGES[randInt(0, ENCOURAGE_MESSAGES.length - 1)];
+                subtext.textContent = `💡 ${encourage}`;
+                subtext.className = 'text-sm sm:text-base font-bold text-amber-700 mt-1';
+                subtext.classList.remove('hidden');
+            }
+        }
+
+        /* =========================================================================
+           7. CONCLUSÃO DA SESSÃO E SORTEIO DE BÔNUS (DIAMANTE, ESMERALDA, OURO, FERRO)
+           ========================================================================= */
+        function finishSessionAndAwardBonus() {
+            SFX.chest();
+
+            // Sorteia aleatoriamente um dos 4 bônus solicitados
+            const wonReward = REWARDS_CATALOG[randInt(0, REWARDS_CATALOG.length - 1)];
+
+            // Salva no baú persistente
+            gameData.inventory[wonReward.id] = (gameData.inventory[wonReward.id] || 0) + 1;
+            gameData.completedLevels[currentSession.level] = (gameData.completedLevels[currentSession.level] || 0) + 1;
+            saveGameData();
+
+            // Atualiza tela de recompensa
+            const rewardImg = document.getElementById('reward-item-img');
+            rewardImg.onerror = () => handleImageFallback(rewardImg, wonReward.id);
+            rewardImg.src = wonReward.img;
+
+            const rewardNameEl = document.getElementById('reward-item-name');
+            rewardNameEl.textContent = `${wonReward.name}!`;
+            rewardNameEl.className = `font-pixel text-base sm:text-xl ${wonReward.colorClass} text-mc-shadow mt-1`;
+
+            showScreen('screen-reward');
+            speakText(`Parabéns! Você completou a missão e ganhou ${wonReward.name}!`);
+        }
+
+        /* =========================================================================
+           8. CONTROLE DO MODAL DO BAÚ
+           ========================================================================= */
+        function openChestModal() {
+            SFX.click();
+            cancelResetConfirm();
+            updateInventoryUI();
+            const modal = document.getElementById('modal-chest');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeChestModal() {
+            SFX.click();
+            cancelResetConfirm();
+            const modal = document.getElementById('modal-chest');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showResetConfirm() {
+            SFX.click();
+            document.getElementById('btn-reset-prompt').classList.add('hidden');
+            document.getElementById('reset-confirm-box').classList.remove('hidden');
+        }
+
+        function cancelResetConfirm() {
+            const btn = document.getElementById('btn-reset-prompt');
+            const box = document.getElementById('reset-confirm-box');
+            if (btn) btn.classList.remove('hidden');
+            if (box) box.classList.add('hidden');
+        }
+
+        function confirmResetProgress() {
+            SFX.wrong();
+            gameData = {
+                inventory: {
+                    diamond: 0,
+                    emerald: 0,
+                    gold: 0,
+                    iron: 0
+                },
+                completedLevels: {
+                    1: 0,
+                    2: 0,
+                    3: 0,
+                    4: 0
+                }
+            };
+            saveGameData();
+            cancelResetConfirm();
+            speakText('Histórico e baú limpos!');
+        }
+
+        // Inicialização ao carregar a página
+        window.addEventListener('DOMContentLoaded', () => {
+            loadGameData();
+        });
+    </script>
+</body>
+</html>
